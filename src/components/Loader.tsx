@@ -1,9 +1,13 @@
 import { useEffect, useState } from 'react';
-import logoIcon from '../assets/logoo-removebg-preview.png';
+import { useTheme } from '../context/ThemeContext';
+import logoLight from '../assets/lugu-removebg-preview.png';
+import logoDark from '../assets/lugu-dark-removebg-preview.png';
 
 export default function Loader() {
   const [hidden, setHidden] = useState(false);
   const [removed, setRemoved] = useState(false);
+  const { theme } = useTheme();
+  const logoSrc = theme === 'dark' ? logoDark : logoLight;
 
   useEffect(() => {
     const timer = setTimeout(() => setHidden(true), 1400);
@@ -16,7 +20,10 @@ export default function Loader() {
   return (
     <div className={`fixed inset-0 z-[200] flex items-center justify-center bg-white dark:bg-ops-black transition-opacity duration-500 ${hidden ? 'opacity-0' : 'opacity-100'}`}>
       <div className="flex flex-col items-center">
-        <img src={logoIcon} alt="Opsloom" className="h-20 w-auto mb-6 animate-pulse-slow" />
+        <div className="relative">
+          <div className="absolute -inset-8 bg-ops-blue/20 rounded-full blur-3xl animate-pulse-slow" />
+          <img src={logoSrc} alt="Opsloom" className="relative h-20 w-auto mb-6 animate-pulse-slow" />
+        </div>
         <div className="loader-ring" />
         <p className="mt-4 text-sm text-ops-gray-400 font-medium tracking-wider">Loading Opsloom...</p>
       </div>

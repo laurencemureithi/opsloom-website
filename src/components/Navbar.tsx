@@ -17,7 +17,6 @@ const navItems = [
   { label: 'Contact', path: '/contact' },
 ];
 
-
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -61,7 +60,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop nav */}
-        <div className="hidden lg:flex items-center gap-7">
+        <div className="hidden lg:flex items-center gap-6">
           {navItems.map((item) => (
             <Link
               key={item.path}
@@ -78,11 +77,11 @@ export default function Navbar() {
           <button
             onClick={toggleTheme}
             aria-label="Toggle theme"
-            className="p-2 rounded-lg text-ops-gray-600 dark:text-ops-gray-400 hover:bg-ops-gray-100 dark:hover:bg-ops-gray-800 transition-colors"
+            className="p-2.5 rounded-xl text-ops-gray-600 dark:text-ops-gray-400 hover:bg-ops-gray-100 dark:hover:bg-ops-gray-800 transition-all duration-300 hover:scale-110"
           >
             {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
           </button>
-          <Link to="/book-a-demo" className="btn-primary text-sm">
+          <Link to="/book-a-demo" className="btn-glow text-sm">
             Book a Demo
           </Link>
         </div>
@@ -92,14 +91,14 @@ export default function Navbar() {
           <button
             onClick={toggleTheme}
             aria-label="Toggle theme"
-            className="p-2 rounded-lg text-ops-gray-600 dark:text-ops-gray-400 hover:bg-ops-gray-100 dark:hover:bg-ops-gray-800 transition-colors"
+            className="p-2.5 rounded-xl text-ops-gray-600 dark:text-ops-gray-400 hover:bg-ops-gray-100 dark:hover:bg-ops-gray-800 transition-all duration-300"
           >
             {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
           </button>
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle menu"
-            className="p-2 rounded-lg text-ops-black dark:text-white hover:bg-ops-gray-100 dark:hover:bg-ops-gray-800 transition-colors"
+            className="p-2.5 rounded-xl text-ops-black dark:text-white hover:bg-ops-gray-100 dark:hover:bg-ops-gray-800 transition-all duration-300"
           >
             {mobileOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
@@ -114,7 +113,7 @@ export default function Navbar() {
               <Link
                 key={item.path}
                 to={item.path}
-                className={`px-4 py-3 rounded-xl text-base font-medium transition-colors animate-fade-up ${
+                className={`px-4 py-3.5 rounded-xl text-base font-medium transition-all duration-300 animate-fade-up ${
                   location.pathname === item.path
                     ? 'bg-ops-blue/10 text-ops-blue'
                     : 'text-ops-gray-700 dark:text-ops-gray-300 hover:bg-ops-gray-100 dark:hover:bg-ops-gray-800'
@@ -124,7 +123,7 @@ export default function Navbar() {
                 {item.label}
               </Link>
             ))}
-            <Link to="/book-a-demo" className="btn-primary mt-4">
+            <Link to="/book-a-demo" className="btn-glow mt-4">
               Book a Demo
             </Link>
           </div>

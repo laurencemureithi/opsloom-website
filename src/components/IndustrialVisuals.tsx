@@ -36,7 +36,7 @@ export function HeroVisual() {
       {/* Central orb */}
       <div className="relative w-80 h-80 lg:w-96 lg:h-96">
         {/* Outer glow */}
-        <div className="absolute inset-0 bg-ops-blue/20 rounded-full blur-3xl animate-pulse-slow" />
+        <div className="absolute inset-0 bg-gradient-to-br from-ops-blue/20 to-ops-accent/10 rounded-full blur-3xl animate-pulse-slow" />
         {/* Rotating ring */}
         <div className="absolute inset-0 rounded-full border border-ops-blue/20 animate-spin-slow" />
         <div className="absolute inset-8 rounded-full border border-ops-blue-light/20 animate-spin-slow" style={{ animationDuration: '15s', animationDirection: 'reverse' }} />
@@ -79,7 +79,7 @@ export function HeroVisual() {
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-ops-blue shadow-blue-glow" />
         </div>
         <div className="absolute inset-0 animate-spin-slow" style={{ animationDuration: '10s', animationDirection: 'reverse' }}>
-          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-ops-blue-light" />
+          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-ops-accent shadow-blue-glow" />
         </div>
       </div>
 
@@ -156,9 +156,10 @@ export function DashboardMockup({ variant = 'default' }: { variant?: 'default' |
   const bars = [65, 80, 45, 90, 70, 55, 85, 60, 75, 50, 95, 68];
 
   return (
-    <div className="relative w-full rounded-2xl glass-card p-5 shadow-glass overflow-hidden">
+    <div className="relative w-full rounded-2xl glass-card p-5 shadow-glass overflow-hidden hover:shadow-elevated transition-shadow duration-500">
       {/* Scan line effect */}
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-ops-blue/40 to-transparent scan-line" />
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-ops-blue/50 to-transparent scan-line" />
+      <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-ops-accent/30 to-transparent" />
 
       {/* Header */}
       <div className="flex items-center justify-between mb-5">
@@ -178,9 +179,9 @@ export function DashboardMockup({ variant = 'default' }: { variant?: 'default' |
       {/* KPI Row */}
       <div className="grid grid-cols-3 gap-3 mb-5">
         {[
-          { label: 'OEE', value: '85%', trend: '+3%', color: 'text-green-500' },
-          { label: 'MTTR', value: '2.4h', trend: '-12%', color: 'text-green-500' },
-          { label: 'MTBF', value: '168h', trend: '+8%', color: 'text-green-500' },
+          { label: 'OEE', value: '85%', trend: '+3%', color: 'text-ops-accent' },
+          { label: 'MTTR', value: '2.4h', trend: '-12%', color: 'text-ops-accent' },
+          { label: 'MTBF', value: '168h', trend: '+8%', color: 'text-ops-accent' },
         ].map((kpi, i) => (
           <div key={i} className="p-3 rounded-xl bg-ops-gray-50 dark:bg-ops-gray-800/50 border border-ops-gray-200 dark:border-ops-gray-800">
             <p className="text-2xs font-medium text-ops-gray-400 uppercase tracking-wider">{kpi.label}</p>
@@ -203,7 +204,7 @@ export function DashboardMockup({ variant = 'default' }: { variant?: 'default' |
           {bars.map((h, i) => (
             <div key={i} className="flex-1 flex flex-col justify-end h-full">
               <div
-                className="w-full rounded-t-sm bg-gradient-to-t from-ops-blue/20 to-ops-blue transition-all duration-500"
+                className="w-full rounded-t-sm bg-gradient-to-t from-ops-blue/20 via-ops-blue to-ops-blue-light transition-all duration-500"
                 style={{ height: `${h}%`, animationDelay: `${i * 50}ms` }}
               />
             </div>
