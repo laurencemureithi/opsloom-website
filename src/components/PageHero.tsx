@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowLeft } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { ReactNode } from 'react';
 
 interface PageHeroProps {
@@ -11,25 +11,22 @@ interface PageHeroProps {
 
 export default function PageHero({ badge, title, subtitle, cta }: PageHeroProps) {
   return (
-    <section className="relative pt-32 pb-20 overflow-hidden">
-      {/* Background */}
-      <div className="absolute inset-0 hero-grid dark:hero-grid-dark opacity-60" />
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-ops-blue/8 dark:bg-ops-blue/15 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-white dark:to-ops-black pointer-events-none" />
+    <section className="hero-stage pt-28 sm:pt-36 pb-14 sm:pb-20">
+      <div className="absolute top-0 right-0 w-[520px] h-[360px] bg-ops-blue/5 dark:bg-ops-blue/20 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 left-10 w-[360px] h-[240px] bg-ops-accent/5 dark:bg-ops-accent/15 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="container-max section-padding relative">
+      <div className="container-max section-padding relative z-10">
         <div className="max-w-3xl">
           {badge && (
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ops-blue/10 text-ops-blue text-xs font-semibold mb-6 animate-fade-down">
-              <span className="w-1.5 h-1.5 rounded-full bg-ops-blue animate-pulse" />
+            <p className="badge-pill mb-3 sm:mb-4 animate-fade-down">
               {badge}
-            </div>
+            </p>
           )}
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-ops-black dark:text-white leading-[1.05] text-balance animate-fade-up">
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-950 dark:text-white leading-[1.08] text-balance animate-fade-up">
             {title}
           </h1>
           {subtitle && (
-            <p className="mt-6 text-lg text-ops-gray-500 dark:text-ops-gray-400 leading-relaxed max-w-2xl animate-fade-up animation-delay-100">
+            <p className="mt-4 sm:mt-6 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl animate-fade-up animation-delay-100">
               {subtitle}
             </p>
           )}
@@ -42,7 +39,7 @@ export default function PageHero({ badge, title, subtitle, cta }: PageHeroProps)
                   className={item.primary ? 'btn-primary' : 'btn-secondary'}
                 >
                   {item.label}
-                  {item.primary ? <ArrowRight size={16} /> : <ArrowLeft size={16} className="hidden" />}
+                  {item.primary && <ArrowRight size={16} />}
                 </Link>
               ))}
             </div>

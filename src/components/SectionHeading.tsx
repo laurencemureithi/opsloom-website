@@ -8,21 +8,41 @@ interface SectionHeadingProps {
   description?: string;
   cta?: { label: string; to: string };
   center?: boolean;
+  inverted?: boolean;
 }
 
-export default function SectionHeading({ badge, title, description, cta, center = true }: SectionHeadingProps) {
+export default function SectionHeading({
+  badge,
+  title,
+  description,
+  cta,
+  center = true,
+  inverted = false,
+}: SectionHeadingProps) {
   return (
-    <div className={`${center ? 'text-center mx-auto' : 'text-left'} max-w-3xl ${center ? 'mx-auto' : ''}`}>
+    <div className={`${center ? 'text-center mx-auto' : 'text-left'} max-w-3xl`}>
       {badge && (
-        <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ops-blue/10 text-ops-blue text-xs font-semibold mb-4 ${center ? '' : ''}`}>
+        <p
+          className={`text-xs font-semibold uppercase tracking-[0.14em] mb-3 ${
+            inverted ? 'text-[#60A5FA]' : 'text-ops-blue dark:text-[#60A5FA]'
+          }`}
+        >
           {badge}
-        </div>
+        </p>
       )}
-      <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-ops-black dark:text-white leading-tight text-balance">
+      <h2
+        className={`text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight text-balance ${
+          inverted ? 'text-white' : 'text-slate-950 dark:text-white'
+        }`}
+      >
         {title}
       </h2>
       {description && (
-        <p className={`mt-4 text-base sm:text-lg text-ops-gray-500 dark:text-ops-gray-400 leading-relaxed ${center ? 'mx-auto' : ''}`}>
+        <p
+          className={`mt-4 text-base sm:text-lg leading-relaxed ${
+            center ? 'mx-auto' : ''
+          } ${inverted ? 'text-slate-300' : 'text-slate-600 dark:text-slate-300'}`}
+        >
           {description}
         </p>
       )}

@@ -18,6 +18,7 @@ import BookDemo from './pages/BookDemo';
 import Careers from './pages/Careers';
 import FAQ from './pages/FAQ';
 import Legal from './pages/Legal';
+import WhatsAppButton from './components/WhatsAppButton';
 
 function App() {
   return (
@@ -48,6 +49,7 @@ function App() {
           </Routes>
         </main>
         <Footer />
+        <WhatsAppButton />
       </BrowserRouter>
     </ThemeProvider>
   );
